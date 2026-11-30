@@ -68,3 +68,117 @@ el recorrido de una lista enlazada.
 
 También comprendí que perder una conexión
 puede impedir el acceso a los nodos siguientes.
+
+
+
+# Minireto 2: Lista enlazada con cabeza y cola
+
+## 1. Agregar al final
+
+### Caso 1: Lista vacía
+
+Antes:
+
+cabeza = null
+cola = null
+
+Después:
+
+cabeza ──> [Nodo nuevo] ──> null
+             ↑
+            cola
+
+Ambas referencias apuntan al nuevo nodo.
+
+### Caso 2: Lista con un nodo
+
+Antes:
+
+cabeza ──> [Nodo 1] ──> null
+             ↑
+            cola
+
+Después:
+
+cabeza ──> [Nodo 1] ──> [Nodo nuevo] ──> null
+                              ↑
+                             cola
+
+El siguiente del nodo anterior apunta al nuevo.
+La cola se actualiza al nuevo nodo.
+
+### Caso 3: Lista con varios nodos
+
+Antes:
+
+cabeza ──> [Nodo 1] ──> [Nodo 2] ──> [Nodo 3]
+                                          ↑
+                                         cola
+
+Después:
+
+cabeza ──> [Nodo 1] ──> [Nodo 2] ──> [Nodo 3] ──> [Nodo nuevo]
+                                                        ↑
+                                                       cola
+
+El siguiente de la antigua cola apunta al nuevo.
+La cola se actualiza al nuevo nodo.
+
+## 2. Agregar al inicio
+
+### Caso 4: Lista vacía
+
+Antes:
+
+cabeza = null
+cola = null
+
+Después:
+
+cabeza ──> [Nodo nuevo] ──> null
+             ↑
+            cola
+
+Ambas referencias apuntan al nuevo nodo.
+
+### Caso 5: Lista con un nodo
+
+Antes:
+
+cabeza ──> [Nodo 1] ──> null
+             ↑
+            cola
+
+Después:
+
+cabeza ──> [Nodo nuevo] ──> [Nodo 1] ──> null
+             ↑                          ↑
+           cabeza                      cola
+
+El siguiente del nuevo nodo apunta al antiguo primero.
+La cabeza se actualiza al nuevo nodo.
+
+### Caso 6: Lista con varios nodos
+
+Antes:
+
+cabeza ──> [Nodo 1] ──> [Nodo 2] ──> [Nodo 3]
+                                          ↑
+                                         cola
+
+Después:
+
+cabeza ──> [Nodo nuevo] ──> [Nodo 1] ──> [Nodo 2] ──> [Nodo 3]
+             ↑                                           ↑
+           cabeza                                       cola
+
+El siguiente del nuevo nodo apunta al antiguo primero.
+La cabeza se actualiza al nuevo nodo.
+
+## Aprendizaje
+
+La cabeza siempre apunta al primer nodo y la cola
+siempre apunta al último.
+
+Cuando la lista está vacía, ambas referencias son null.
+Cuando agregamos el primer nodo, ambas apuntan al mismo nodo.
