@@ -292,3 +292,36 @@ quede cortada.
 
 También aprendí que cabeza, cola y tamaño deben
 mantenerse actualizados después de cada operación.
+
+
+## Minireto 4: Registro clínico por mascota
+
+## ¿Qué implementé?
+
+Creé la clase `RegistroClinico`, que administra un historial independiente para cada mascota.
+
+Cada historial utiliza una lista enlazada. Cuando se registra una atención, el sistema verifica si la mascota ya tiene un historial. Si no existe, crea una lista nueva. Después agrega la atención al final.
+
+También creé `reporte.js`, que carga los datos de Lola, Toby y Mía y muestra sus atenciones, el número de registros, el costo total y su vacunación registrada.
+
+### Comparación: Lista enlazada vs. arreglo
+
+| Operación | Lista enlazada | Arreglo |
+| :--- | :--- | :--- |
+| **Agregar al final** | `O(1)`, porque tenemos una referencia a la cola | `O(1)` amortizado, usando `push()` |
+| **Agregar al inicio** | `O(1)`, porque solo cambiamos la cabeza | `O(n)`, porque hay que desplazar los elementos |
+| **Acceder a la atención número *k*** | `O(n)`, porque debemos recorrer los nodos | `O(1)`, porque podemos usar el índice |
+| **Buscar una atención** | `O(n)`, porque debemos revisar los nodos | `O(n)`, porque debemos revisar los elementos |
+| **Eliminar la primera atención** | `O(1)`, porque cambiamos la cabeza | `O(n)`, porque debemos desplazar los elementos |
+
+## Conclusión general – Día 1: Miniretos 1, 2, 3 y 4
+Durante el desarrollo de estos cuatro miniretos trabajé en la construcción de una primera versión del motor de Patitas, utilizando JavaScript y estructuras de datos creadas desde cero.
+
+A lo largo de los ejercicios aprendí cómo funciona un nodo, cómo se conectan varios nodos para formar una lista enlazada y cómo se pueden realizar operaciones como agregar, recorrer, buscar, insertar y eliminar información. También trabajé en la creación de historiales clínicos independientes para cada mascota y en la generación de un reporte con sus atenciones y costos.
+
+Quiero ser completamente honesto sobre mi proceso de aprendizaje: realicé estos trabajos con la ayuda de ChatGPT. Le pedí que me explicara los conceptos, que me mostrara qué código debía escribir, dónde colocarlo y cuál era la función de cada parte. No me limité a pedir las soluciones, también intenté comprender lo que estaba haciendo y por qué se hacía de esa manera.
+
+Sin embargo, reconozco que todavía hay muchas cosas que no comprendo completamente. Algunas explicaciones las entendí y pude relacionarlas con el funcionamiento del proyecto, pero otras todavía me generan dudas. Me he dado cuenta de que aún no estoy suficientemente familiarizado con los ciclos, las funciones, las condiciones y la sintaxis general de JavaScript. En ocasiones puedo seguir las instrucciones y reconocer lo que hace un código, pero todavía me cuesta construirlo por mi cuenta sin ayuda.
+
+
+También considero importante mencionar que uno de los obstáculos que ha dificultado mi aprendizaje es la falta de tiempo para consultar y estudiar por mi cuenta los temas que todavía no domino. La cantidad de miniretos y los plazos cortos de entrega hacen que muchas veces deba concentrarme en cumplir con los requisitos y entregar las actividades a tiempo. Aunque esto me ha permitido avanzar y completar los ejercicios, siento que no siempre tengo la oportunidad de dedicarle el tiempo necesario a comprender a profundidad cada concepto, practicarlo y resolver mis propias dudas. En ocasiones termino priorizando que el código funcione y que la entrega esté completa, en lugar de alcanzar el nivel de aprendizaje que realmente quisiera. Considero que necesito más tiempo para repasar los fundamentos, practicar sin tanta presión y consolidar los conocimientos, porque mi intención no es solamente cumplir con las entregas, sino desarrollar las habilidades necesarias para programar de manera autónoma.
