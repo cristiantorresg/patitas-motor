@@ -1,6 +1,6 @@
 
 # Bitácora - Patitas v0.1
-    Semana 1
+    Semana 2
 ## Minireto 1: Creación de nodos
 
 ### Objetivo
@@ -325,3 +325,34 @@ Sin embargo, reconozco que todavía hay muchas cosas que no comprendo completame
 
 
 También considero importante mencionar que uno de los obstáculos que ha dificultado mi aprendizaje es la falta de tiempo para consultar y estudiar por mi cuenta los temas que todavía no domino. La cantidad de miniretos y los plazos cortos de entrega hacen que muchas veces deba concentrarme en cumplir con los requisitos y entregar las actividades a tiempo. Aunque esto me ha permitido avanzar y completar los ejercicios, siento que no siempre tengo la oportunidad de dedicarle el tiempo necesario a comprender a profundidad cada concepto, practicarlo y resolver mis propias dudas. En ocasiones termino priorizando que el código funcione y que la entrega esté completa, en lugar de alcanzar el nivel de aprendizaje que realmente quisiera. Considero que necesito más tiempo para repasar los fundamentos, practicar sin tanta presión y consolidar los conocimientos, porque mi intención no es solamente cumplir con las entregas, sino desarrollar las habilidades necesarias para programar de manera autónoma.
+
+## Minireto 5
+
+### Minireto 5 – Implementación de una cola FIFO
+
+**Implementación**
+
+Para este minireto construí una cola utilizando la clase `Nodo` que había desarrollado anteriormente. La cola utiliza dos referencias: `frente`, que indica el primer elemento, y `final`, que indica el último.
+
+Implementé los métodos `encolar`, `desencolar`, `verFrente`, `estaVacia` y `tamanio`. También comprobé los casos en los que la cola está vacía y cuando se retira el último elemento.
+
+**Comparación de rendimiento**
+
+Realicé una comparación entre mi cola enlazada y un arreglo utilizando `push()` y `shift()`, con 100.000 turnos.
+
+| Implementación | Tiempo para encolar | Tiempo para desencolar |
+|---|---|---|
+| Cola enlazada | [Escribir resultado] | [Escribir resultado] |
+| Arreglo | [Escribir resultado] | [Escribir resultado] |
+
+**Complejidad**
+
+En mi cola enlazada, encolar y desencolar tienen complejidad O(1), porque solamente se actualizan las referencias de los nodos.
+
+En el arreglo, `push()` tiene complejidad O(1) amortizado, mientras que `shift()` tiene complejidad O(n), porque debe reorganizar los elementos que quedan después de retirar el primero.
+
+**Conclusión**
+
+Con este ejercicio comprendí que una cola permite atender los turnos en el mismo orden en que llegan. También pude ver por qué es útil utilizar nodos: al desencolar no necesitamos desplazar todos los elementos, sino cambiar la referencia del frente.
+
+La comparación de tiempos me permite observar cómo dos implementaciones pueden resolver el mismo problema, pero tener un rendimiento diferente cuando aumenta la cantidad de datos.
