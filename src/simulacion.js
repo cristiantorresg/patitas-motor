@@ -1,7 +1,10 @@
-
 const Recepcion = require("./Recepcion");
+const RegistroClinico = require("./RegistroClinico");
+const Editor = require("./Editor");
 
 const recepcion = new Recepcion();
+const registro = new RegistroClinico();
+const editor = new Editor(registro);
 
 // Llegadas de las mascotas
 const llegadas = [
@@ -56,13 +59,11 @@ const llegadas = [
   }
 ];
 
-// Convertir una hora a minutos
 function horaAMinutos(hora) {
   const partes = hora.split(":");
   return Number(partes[0]) * 60 + Number(partes[1]);
 }
 
-// Convertir minutos a una hora
 function minutosAHora(minutos) {
   const horas = Math.floor(minutos / 60);
   let minutosRestantes = minutos % 60;
@@ -79,13 +80,15 @@ const resultados = [];
 let indice = 0;
 let tiempo = horaAMinutos("8:00");
 let finAtencion = 0;
+let turnoEnAtencion = null;
+let errorSimulado = false;
 
-// Recorrer el tiempo de la mañana
+// Recorrer la mañana
 while (
   indice < llegadas.length ||
   !recepcion.urgencias.estaVacia() ||
   !recepcion.generales.estaVacia() ||
-  tiempo < finAtencion
+  turnoEnAtencion !== null
 ) {
 
   // Registrar las mascotas que llegan en este minuto
@@ -97,8 +100,38 @@ while (
     indice++;
   }
 
-  // Comprobar si el consultorio está libre
-  if (tiempo >= finAtencion) {
+  // Comprobar si terminó la atención actual
+  if (turnoEnAtencion !== null && tiempo >= finAtencion) {
+
+    const atencion = {
+      fecha: turnoEnAtencion.horaAtencion,
+      motivo: turnoEnAtencion.motivo,
+      veterinario: "Veterinaria Patitas",
+      costo: 0
+    };
+
+    // Simular el error de registrar la atención en otra mascota
+    if (!errorSimulado) {
+      console.log("\nERROR: atención registrada en la mascota equivocada.");
+
+      editor.agregar("Max", atencion);
+
+      console.log("Deshaciendo el registro incorrecto...");
+      editor.deshacer();
+
+      console.log("Registrando la atención en la mascota correcta.");
+      editor.agregar(turnoEnAtencion.mascota, atencion);
+
+      errorSimulado = true;
+    } else {
+      editor.agregar(turnoEnAtencion.mascota, atencion);
+    }
+
+    turnoEnAtencion = null;
+  }
+
+  // Si el consultorio está libre, llamar al siguiente
+  if (turnoEnAtencion === null) {
     const turno = recepcion.llamarSiguiente();
 
     if (turno !== null) {
@@ -109,7 +142,7 @@ while (
 
       resultados.push(turno);
 
-      // La atención dura 20 minutos
+      turnoEnAtencion = turno;
       finAtencion = tiempo + 20;
     }
   }
@@ -117,8 +150,8 @@ while (
   tiempo++;
 }
 
-// Mostrar el orden de atención
-console.log("===== ORDEN DE ATENCIÓN =====");
+// Mostrar el reporte de atención
+console.log("\n===== REPORTE DE ATENCIÓN =====");
 
 console.table(
   resultados.map((turno, indice) => ({
@@ -131,10 +164,40 @@ console.table(
   }))
 );
 
-// Calcular los promedios de espera
+// Mostrar los historiales clínicos
+console.log("\n===== HISTORIALES CLÍNICOS =====");
+
+const mascotas = registro.obtenerMascotas();
+
+for (const mascota of mascotas) {
+  const historial = registro.obtenerHistorial(mascota);
+
+  console.log("\nMascota:", mascota);
+
+  console.table(
+    historial.aArreglo().map((atencion) => ({
+      fecha: atencion.fecha,
+      motivo: atencion.motivo,
+      veterinario: atencion.veterinario,
+      costo: atencion.costo
+    }))
+  );
+}
+
+// Validar qué sucede si se intenta llamar con las colas vacías
+console.log("\n===== VALIDACIÓN DE SALA VACÍA =====");
+
+const siguiente = recepcion.llamarSiguiente();
+
+if (siguiente === null) {
+  console.log("No hay mascotas esperando. La sala está vacía.");
+} else {
+  console.log("Siguiente mascota:", siguiente.mascota);
+}
+
+// Calcular promedios de espera
 let totalUrgencias = 0;
 let cantidadUrgencias = 0;
-
 let totalGenerales = 0;
 let cantidadGenerales = 0;
 
@@ -148,19 +211,16 @@ for (const turno of resultados) {
   }
 }
 
-const promedioUrgencias = totalUrgencias / cantidadUrgencias;
-const promedioGenerales = totalGenerales / cantidadGenerales;
-
-console.log("===== PROMEDIO DE ESPERA =====");
+console.log("\n===== PROMEDIO DE ESPERA =====");
 
 console.log(
   "Urgencias:",
-  promedioUrgencias.toFixed(2),
+  (totalUrgencias / cantidadUrgencias).toFixed(2),
   "minutos"
 );
 
 console.log(
   "Generales:",
-  promedioGenerales.toFixed(2),
+  (totalGenerales / cantidadGenerales).toFixed(2),
   "minutos"
 );

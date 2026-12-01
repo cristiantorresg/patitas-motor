@@ -438,3 +438,47 @@ El resultado final fue el esperado: el historial conserva A, B y C. El último i
 
 Las operaciones principales de la pila tienen complejidad `O(1)`, porque trabajan directamente con el nodo que está en el tope.
 
+
+## Minireto 8 – Integración del motor Patitas v0.2
+
+### Integración
+
+En este minireto integré las estructuras de datos que había desarrollado anteriormente para simular el funcionamiento de la recepción de la veterinaria.
+
+La simulación utiliza dos colas para organizar las llegadas, respeta la prioridad de las urgencias y atiende una mascota cada 20 minutos. Cuando termina una atención, su información se registra en el historial clínico correspondiente mediante el `Editor`.
+
+### Corrección de un error
+
+También simulé un error de la recepcionista: registré una atención en el historial de una mascota equivocada. Después utilicé la función deshacer para eliminar ese registro incorrecto y agregué la atención al historial de la mascota correcta.
+
+### Reporte de atención
+
+| Orden | Mascota | Hora de llegada | Hora de atención | Espera |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | Toby | 8:00 | 8:00 | `0 min` |
+| **2** | Luna | 8:10 | 8:20 | `10 min` |
+| **3** | Kira | 8:25 | 8:40 | `15 min` |
+| **4** | Rocky | 9:00 | 9:00 | `0 min` |
+| **5** | Max | 8:05 | 9:20 | `75 min` |
+| **6** | Simón | 8:20 | 9:40 | `80 min` |
+| **7** | Nala | 8:40 | 10:00 | `80 min` |
+
+### Promedios de espera
+
+* **Urgencias:** `8,33` minutos.
+* **Generales:** `58,75` minutos.
+
+### Estructuras de datos del motor
+
+| Estructura | Principio | Uso en Patitas | Complejidad principal |
+| :--- | :--- | :--- | :--- |
+| **Nodo** | Enlace secuencial | Almacena datos y conexiones | Crear: `O(1)` |
+| **Lista enlazada** | Secuencial | Historiales clínicos | Agregar al inicio/final: `O(1)`; buscar y eliminar: `O(n)` |
+| **Cola** | FIFO | Organiza los turnos | Encolar y desencolar: `O(1)` |
+| **Recepción** | FIFO con prioridad | Separa urgencias y generales | Registrar y llamar: `O(1)` |
+| **Pila** | LIFO | Guarda acciones para deshacer y rehacer | Apilar y desapilar: `O(1)` |
+| **Editor** | LIFO mediante dos pilas | Corrige registros clínicos | Agregar: `O(1)` más vaciado de rehacer; eliminar: `O(n)` |
+
+### Validación
+
+La simulación permitió comprobar el orden de atención, el registro de las atenciones terminadas y la corrección de un registro equivocado. También comprobé que, cuando no hay mascotas esperando, el sistema muestra un mensaje y no falla.
