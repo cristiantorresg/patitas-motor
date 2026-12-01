@@ -403,3 +403,38 @@ Comparación y verificación
 Comparé los resultados del programa con los cálculos que había realizado manualmente. El orden de atención y los tiempos obtenidos coincidieron.
 
 No fue necesario realizar correcciones porque la simulación respetó la prioridad de las urgencias y el orden de llegada dentro de cada cola.
+
+
+## Minireto 7
+
+## Minireto 7 – Pila y sistema de deshacer y rehacer
+
+### Implementación
+
+Para este minireto implementé una pila utilizando la clase `Nodo` que ya había creado. Elegí esta implementación porque me permite agregar y retirar elementos desde el tope sin recorrer la estructura.
+
+Después creé la clase `Editor`, que trabaja sobre el registro clínico y utiliza dos pilas: una para guardar las acciones que se pueden deshacer y otra para guardar las acciones que se pueden rehacer.
+
+### Prueba de la secuencia
+
+Realicé la secuencia solicitada: agregar A, agregar B, eliminar A, deshacer, deshacer, rehacer, agregar C y rehacer.
+
+| Paso | Acción | Historial | Pila deshacer | Pila rehacer |
+| ---: | :--- | :--- | :--- | :--- |
+| **1** | Agregar A | A | Agregar A | Vacía |
+| **2** | Agregar B | A, B | Agregar B, Agregar A | Vacía |
+| **3** | Eliminar A | B | Eliminar A, Agregar B, Agregar A | Vacía |
+| **4** | Deshacer | A, B | Agregar B, Agregar A | Eliminar A |
+| **5** | Deshacer | A | Agregar A | Agregar B, Eliminar A |
+| **6** | Rehacer | A, B | Agregar B, Agregar A | Eliminar A |
+| **7** | Agregar C | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
+| **8** | Rehacer | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
+
+### Verificación
+
+El resultado final fue el esperado: el historial conserva A, B y C. El último intento de rehacer no modifica nada porque la acción nueva de agregar C había vaciado la pila de rehacer.
+
+### Complejidad
+
+Las operaciones principales de la pila tienen complejidad `O(1)`, porque trabajan directamente con el nodo que está en el tope.
+
