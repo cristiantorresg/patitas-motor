@@ -356,3 +356,50 @@ En el arreglo, `push()` tiene complejidad O(1) amortizado, mientras que `shift()
 Con este ejercicio comprendí que una cola permite atender los turnos en el mismo orden en que llegan. También pude ver por qué es útil utilizar nodos: al desencolar no necesitamos desplazar todos los elementos, sino cambiar la referencia del frente.
 
 La comparación de tiempos me permite observar cómo dos implementaciones pueden resolver el mismo problema, pero tener un rendimiento diferente cuando aumenta la cantidad de datos.
+
+## Minireto 6
+
+## Calcular manualmente el orden de atención
+
+Cada atención dura **20 minutos** y solo hay **un consultorio**. Por lo tanto, una atención no puede comenzar hasta que termine la anterior.
+
+### Llegadas
+
+| Hora de llegada | Mascota | Tipo |
+| :--- | :--- | :--- |
+| **8:00** | Toby | General |
+| **8:05** | Max | General |
+| **8:10** | Luna | Urgencia |
+| **8:20** | Simón | General |
+| **8:25** | Kira | Urgencia |
+| **8:40** | Nala | General |
+| **9:00** | Rocky | Urgencia |
+
+### Simulación paso a paso
+
+1. **8:00:** llega **Toby**. Como el consultorio está libre, comienza inmediatamente y termina a las **8:20**.
+2. **8:20:** ya esperan **Max**, **Luna** y **Simón**. Como **Luna** es urgencia, comienza ella y termina a las **8:40**.
+3. **8:40:** **Kira** ya llegó y es urgencia. Comienza **Kira** y termina a las **9:00**.
+4. **9:00:** llega **Rocky**, que también es urgencia. Tiene prioridad sobre los generales que esperan, así que comienza inmediatamente y termina a las **9:20**.
+5. **9:20:** ya no hay urgencias. Comienza **Max** y termina a las **9:40**.
+6. **9:40:** comienza **Simón** y termina a las **10:00**.
+7. **10:00:** comienza **Nala** y termina a las **10:20**.
+
+### Resultado manual
+
+| Orden | Mascota | Llegada | Inicio de atención | Espera |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | Toby | 8:00 | 8:00 | `0 min` |
+| **2** | Luna | 8:10 | 8:20 | `10 min` |
+| **3** | Kira | 8:25 | 8:40 | `15 min` |
+| **4** | Rocky | 9:00 | 9:00 | `0 min` |
+| **5** | Max | 8:05 | 9:20 | `75 min` |
+| **6** | Simón | 8:20 | 9:40 | `80 min` |
+| **7** | Nala | 8:40 | 10:00 | `80 min` |
+
+
+Comparación y verificación
+
+Comparé los resultados del programa con los cálculos que había realizado manualmente. El orden de atención y los tiempos obtenidos coincidieron.
+
+No fue necesario realizar correcciones porque la simulación respetó la prioridad de las urgencias y el orden de llegada dentro de cada cola.
