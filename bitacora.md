@@ -506,3 +506,31 @@ Caso base (implícito): si categoria.subcategorias está vacío, no entra al cic
 Reducción: se evalúa recursivamente profundidad(sub) para cada subcategoría sub dentro de categoria.subcategorias.
 
 Combinación: se calcula el máximo de profundidad entre todas las subcategorías (maxSub) y se suma 1 por el nivel de la categoría actual (1 + maxSub).
+
+## Minireto 10
+Error común en precioPaquete: aplicar el descuento del 10 % (* 0.9) dentro de cada llamada recursiva en lugar de sumar primero todos los servicios de la rama y aplicar el descuento una sola vez al final.
+
+Por qué es incorrecto y qué devuelve con números
+Si se multiplica por 0.9 en cada nivel al regresar de la recursión, el descuento se acumula (capitaliza a la baja) en cada subcategoría y categoría padre, alterando el precio del paquete.
+
+Tomemos Cirugías (total real sin descuento = $780.000):
+
+Esterilización: Gata ($280.000) + Perra ($350.000) = $630.000
+
+Limpieza dental: Con anestesia ($150.000) = $150.000
+
+Total bruto de Cirugías: $630.000 + $150.000 = $780.000
+
+Cálculo correcto (precioPaquete): $780.000 × 0.9 = $702.000 (descuento único del 10 % = $78.000).
+
+Si por error aplicamos * 0.9 en cada paso recursivo:
+
+En Esterilización: $630.000 × 0.9 = $567.000
+
+En Limpieza dental: $150.000 × 0.9 = $135.000
+
+Al subir a Cirugías y volver a aplicar * 0.9: ($567.000 + $135.000) × 0.9 = $702.000 × 0.9 = $631.800
+
+En lugar de $702.000, el error devolvería $631.800 (un descuento efectivo del 19 % en lugar del 10 % acordado).
+
+ ## Nota sobre el minireto: por los tiempos de entrega, otra vez me apoyé en una IA para resolver el minireto y, sobre todo, para que me lo explicara paso a paso. Me sirvió para entender la lógica y avanzar a tiempo en la entrega del minireto. En vacaciones planeo estudiar más algoritmia ya que me tuve que apoyar mucho en IA debido a que no he tenido tiempo suficiente para interiorizar los conocimientos por hacer los miniretos mientras aprendo.
