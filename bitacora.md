@@ -534,3 +534,16 @@ Al subir a Cirugías y volver a aplicar * 0.9: ($567.000 + $135.000) × 0.9 = $7
 En lugar de $702.000, el error devolvería $631.800 (un descuento efectivo del 19 % en lugar del 10 % acordado).
 
  ## Nota sobre el minireto: por los tiempos de entrega, otra vez me apoyé en una IA para resolver el minireto y, sobre todo, para que me lo explicara paso a paso. Me sirvió para entender la lógica y avanzar a tiempo en la entrega del minireto. En vacaciones planeo estudiar más algoritmia ya que me tuve que apoyar mucho en IA debido a que no he tenido tiempo suficiente para interiorizar los conocimientos por hacer los miniretos mientras aprendo.
+
+ ## Minireto 11:
+
+ Por qué imprimirAlReves() funciona sin arreglos ni pilas explícitas: cada llamada imprimirDesde(nodo.siguiente) apila un marco de activación en la pila de llamadas (LIFO) antes de ejecutar console.log(nodo.dato). Al llegar a null, los marcos se desapilan en orden inverso, mostrando primero la atención más reciente.
+
+Causa del desbordamiento con 100.000 nodos: la recursión consume espacio de pila O(n) (un marco por nodo). Al superar el límite de profundidad de la pila de llamadas de V8/Node.js, se lanza RangeError: Maximum call stack size exceeded.
+
+| Operación | Iterativa (Tiempo) | Iterativa (Memoria) | Recursiva (Tiempo) | Recursiva (Memoria) | Decisión oficial en Patitas |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `tamanio` | `O(n)` | `O(1)` | `O(n)` | `O(n)` | Iterativa — evita riesgo de desbordamiento en historiales largos. |
+| `costoTotal` | `O(n)` | `O(1)` | `O(n)` | `O(n)` | Iterativa — misma `O(n)` en tiempo, pero sin costo extra de pila. |
+| `buscar` | `O(n)` | `O(1)` | `O(n)` | `O(n)` | Iterativa — más segura y predecible en memoria. |
+| `imprimirAlReves` | `O(n)` | `O(n)` (pila/arreglo) | `O(n)` | `O(n)` (pila de llamadas) | Recursiva (en historiales cortos) o iterativa con pila explícita si se requiere control estricto de memoria. |
