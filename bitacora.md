@@ -482,3 +482,27 @@ También simulé un error de la recepcionista: registré una atención en el his
 ### Validación
 
 La simulación permitió comprobar el orden de atención, el registro de las atenciones terminadas y la corrección de un registro equivocado. También comprobé que, cuando no hay mascotas esperando, el sistema muestra un mensaje y no falla.
+
+
+## Minireto 9: Catálogo de servicios anidado
+
+## contarServicios(categoria)
+Caso base (implícito): categoria.subcategorias está vacío ([]). El ciclo for...of no ejecuta iteraciones adicionales y la función devuelve únicamente la cantidad de servicios directos de categoria (categoria.servicios.length).
+
+Reducción: en cada llamada recursiva se pasa una subcategoría sub de categoria.subcategorias, acercándonos a categorías hoja sin subcategorías.
+
+Combinación: se suman los servicios propios de categoria más el total acumulado devuelto por contarServicios(sub) de cada subcategoría.
+
+## listarCatalogo(categoria, nivel = 0)
+Caso base (implícito): cuando una categoría no tiene subcategorías (subcategorias vacío), no se generan nuevas llamadas recursivas y termina tras imprimir la categoría actual y sus servicios directos.
+
+Reducción: cada llamada recursiva desciende un nivel (nivel + 1) sobre cada sub de categoria.subcategorias.
+
+Combinación: se imprime primero la categoría con sangría proporcional a nivel, luego sus servicios con mayor sangría y finalmente se invoca listarCatalogo(sub, nivel + 1) para cada subcategoría.
+
+## profundidad(categoria)
+Caso base (implícito): si categoria.subcategorias está vacío, no entra al ciclo for...of y devuelve 1 (la categoría misma cuenta como 1 nivel).
+
+Reducción: se evalúa recursivamente profundidad(sub) para cada subcategoría sub dentro de categoria.subcategorias.
+
+Combinación: se calcula el máximo de profundidad entre todas las subcategorías (maxSub) y se suma 1 por el nivel de la categoría actual (1 + maxSub).
