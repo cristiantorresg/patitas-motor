@@ -534,38 +534,3 @@ Al subir a Cirugías y volver a aplicar * 0.9: ($567.000 + $135.000) × 0.9 = $7
 En lugar de $702.000, el error devolvería $631.800 (un descuento efectivo del 19 % en lugar del 10 % acordado).
 
  ## Nota sobre el minireto: por los tiempos de entrega, otra vez me apoyé en una IA para resolver el minireto y, sobre todo, para que me lo explicara paso a paso. Me sirvió para entender la lógica y avanzar a tiempo en la entrega del minireto. En vacaciones planeo estudiar más algoritmia ya que me tuve que apoyar mucho en IA debido a que no he tenido tiempo suficiente para interiorizar los conocimientos por hacer los miniretos mientras aprendo.
-
-
- ## Minireto 11
-
- Tres primeras posiciones de la ventana (k = 7)
-Posición 0 (días 1–7): [320, 410, 280, 390, 510, 620, 700] → Total: 3.230
-
-Posición 1 (días 2–8): [410, 280, 390, 510, 620, 700, 300] → Total: 3.210 (-320 + 300)
-
-Posición 2 (días 3–9): [280, 390, 510, 620, 700, 300, 290] → Total: 3.090 (-410 + 290)
-
-Mejor semana de septiembre: inicia el día 24 (índice 23, días 24 al 30) con un total de 3.670 (miles de pesos).
-
-Traza de dos punteros (parMasCercano) con presupuesto 100.000
-Precios ordenados del catálogo: [45000, 60000, 85000, 90000, 110000, 130000, 150000, 280000, 350000].
-
-| Paso | izq (valor) | der (valor) | Suma | Decisión y movimiento |
-| :---: | :---: | :---: | :---: | :--- |
-| 1 | 0 (45000) | 8 (350000) | 395000 | Supera 100000 → mueve `der--` para reducir la suma |
-| 2 | 0 (45000) | 7 (280000) | 325000 | Supera 100000 → mueve `der--` |
-| 3 | 0 (45000) | 6 (150000) | 195000 | Supera 100000 → mueve `der--` |
-| 4 | 0 (45000) | 5 (130000) | 175000 | Supera 100000 → mueve `der--` |
-| 5 | 0 (45000) | 4 (110000) | 155000 | Supera 100000 → mueve `der--` |
-| 6 | 0 (45000) | 3 (90000) | 135000 | Supera 100000 → mueve `der--` |
-| 7 | 0 (45000) | 2 (85000) | 130000 | Supera 100000 → mueve `der--` |
-| 8 | 0 (45000) | 1 (60000) | 105000 | Supera 100000 → mueve `der--` (`der` pasa a 0, termina `izq < der`) |
-
-Resultado: null (ningún par suma <= 100.000). En cambio, con 140.000 sí hay solución: [45000, 90000] (135.000), y con 40.000 devuelve null.
-## Complejidades
-
-| Función / Paso | Tiempo | Espacio extra | Justificación |
-| :--- | :---: | :---: | :--- |
-| `mejorSemanaBruta` | `O(n * k)` | `O(1)` | Por cada inicio suma los `k` elementos desde cero. |
-| `mejorSemana` | `O(n)` | `O(1)` | Calcula la primera ventana y actualiza en `O(1)` por paso (`+entra -sale`). |
-| `parMasCercano` | `O(n log n)` | `O(n)` | Dominado por `.sort((a, b) => a - b)`; el recorrido de dos punteros es `O(n)`. |
