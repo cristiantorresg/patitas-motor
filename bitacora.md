@@ -547,3 +547,27 @@ Causa del desbordamiento con 100.000 nodos: la recursión consume espacio de pil
 | `costoTotal` | `O(n)` | `O(1)` | `O(n)` | `O(n)` | Iterativa — misma `O(n)` en tiempo, pero sin costo extra de pila. |
 | `buscar` | `O(n)` | `O(1)` | `O(n)` | `O(n)` | Iterativa — más segura y predecible en memoria. |
 | `imprimirAlReves` | `O(n)` | `O(n)` (pila/arreglo) | `O(n)` | `O(n)` (pila de llamadas) | Recursiva (en historiales cortos) o iterativa con pila explícita si se requiere control estricto de memoria. |
+
+## Cierre del proyecto — Motor Patitas v1.0
+
+### Resumen de los 12 MiniRetos y decisiones de diseño
+
+| MiniReto | Qué se construyó | Estructura / Técnica elegida | Por qué se eligió |
+| :--- | :--- | :--- | :--- |
+| **1** | Base del modelo y `Nodo` | Clase `Nodo` (`dato`, `siguiente`) | Unidad mínima enlazada en `O(1)` que permite construir listas, colas y pilas sin depender de arreglos nativos. |
+| **2** | `ListaEnlazada` base | Lista simplemente enlazada con `cabeza`, `cola` y `tamanio` | Inserción al inicio y al final en `O(1)` y tamaño en `O(1)` sin desplazar elementos en memoria. |
+| **3** | Operaciones de `ListaEnlazada` (`buscar`, `insertarDespuesDe`, `eliminar`) | Recorrido lineal con punteros `actual` y `anterior` | Permite modificar cualquier punto del historial manteniendo la integridad de los enlaces y de `cola`. |
+| **4** | `RegistroClinico` (historiales por mascota) | Colección de `ListaEnlazada` por mascota | Aísla el historial de cada paciente para evitar mezclar datos y crecer dinámicamente según las atenciones. |
+| **5** | `Cola` de atención | Cola **FIFO** sobre `Nodo` / lista enlazada | Garantiza atención en estricto orden de llegada con `encolar` y `desencolar` en `O(1)`. |
+| **6** | `Recepcion` con prioridad de urgencias | Dos colas FIFO (urgencias y general) | Mantiene `O(1)` en registro y llamado, atendiendo siempre urgencias primero sin necesidad de reordenar. |
+| **7** | `Pila` de acciones | Pila **LIFO** sobre `Nodo` | Permite acceder siempre a la última acción realizada con `apilar` y `desapilar` en `O(1)`. |
+| **8** | `Editor` con deshacer y rehacer | Dos pilas (`pilaDeshacer` y `pilaRehacer`) | Modela el historial de cambios en `O(1)` para revertir y reaplicar acciones; al registrar una nueva acción se vacía `pilaRehacer` para evitar inconsistencias. |
+| **9** | Catálogo jerárquico (`contarServicios`, `listarCatalogo`, `profundidad`) | Árbol de objetos anidados + recursión con `for...of` | Resuelve jerarquías de profundidad variable de forma natural con caso base implícito (sin subcategorías). |
+| **10** | Búsquedas, rutas, paquetes y rangos en `catalogo` | Recursión con retorno temprano y función auxiliar separada | Detiene la búsqueda en cuanto halla el servicio, arma la ruta en un arreglo y aplica el 10 % de descuento **una sola vez** al final (evitando el descuento compuesto). |
+| **11** | `ListaEnlazada` recursiva (`tamanioRecursivo`, `costoTotalRecursivo`, `buscarRecursivo`, `imprimirAlReves`) | Recursión sobre nodos (`nodo === null`) | Demostró que la pila de llamadas (LIFO) invierte el orden sin estructuras extra, pero tiene costo espacial `O(n)` y lanza `RangeError` con 100.000 nodos. Por seguridad, en producción se mantienen las versiones iterativas. |
+| **12** | Empaquetado v1.0 (`demo.js`, `pruebas/todo.js`, `README.md`, `BITACORA.md`) | Separación en `src/estructuras/` y `src/dominio/` + pruebas `OK`/`FALLA` | Desacopla las estructuras reutilizables de la lógica de la clínica, facilita el mantenimiento y permite ejecutar toda la demo con un solo comando. |
+
+### Conclusiones clave de la semana
+- **Tiempo vs. memoria en recursión:** las funciones recursivas sobre el catálogo son ideales porque la profundidad del árbol es pequeña (`O(h)`). En cambio, en `ListaEnlazada` lineal, la versión recursiva consume `O(n)` en la pila de llamadas y puede desbordarla con listas grandes (100.000 nodos → `RangeError: Maximum call stack size exceeded`).
+- **Separación de responsabilidades:** dividir `src/` en `estructuras/` y `dominio/` permitió que `Recepcion`, `Editor` y `RegistroClinico` reutilicen `Cola`, `Pila` y `ListaEnlazada` sin duplicar lógica.
+Nota de cierre: por falta de tiempo para estudiar y practicar lo suficiente, no he podido interiorizar del todo los temas como para escribir cada función completamente a mano, por lo que me apoyé en una IA para resolver los miniretos. Aun así, le pedí que me explicara cada función y cada decisión de diseño
